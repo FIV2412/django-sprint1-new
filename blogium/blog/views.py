@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+
+
 posts = [
        {
            'id': 0,
@@ -41,5 +43,10 @@ posts = [
                    Весь этот день я хлопотал  около вещей: укрывал и
                    укутывал их, чтобы не испортились от дождя.''',
        },
-   ] 
+   ]
 
+def index(request):
+    template = 'blog/index.html'
+    sorted_posts = posts[::-1]          # ← разворот, не закомментирован
+    context = {'posts': sorted_posts}
+    return render(request, template, context)
