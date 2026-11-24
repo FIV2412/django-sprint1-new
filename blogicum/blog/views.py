@@ -50,3 +50,17 @@ def index(request):
     sorted_posts = posts[::-1]          # ← разворот, не закомментирован
     context = {'posts': sorted_posts}
     return render(request, template, context)
+
+def post_detail(request, id):
+    template = 'blog/detail.html'
+    try:
+        post = posts[id]
+    except (IndexError, KeyError):
+        raise Http404(f'Пост с id={id} не найден')
+    return render(request, template, {'post': post})
+
+
+def category_posts(request, category_slug):
+    template = 'blog/category.html'
+    context = {'category_slug': category_slug}
+    return render(request, template, context)    
