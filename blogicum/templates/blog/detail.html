@@ -7,19 +7,19 @@
         <article>
           <ul>
             <li>
-               {{ post.location }}             
+               {{ post.location }}
             </li>
             <li>
                {{ post.date}}
             </li>
             <li>
-              Категория: <a href="not-my-day">{{ post.category }}</a>
+              Категория: <a href="{% url 'blog:category_posts' post.category %}">{{ post.category }}</a>
             </li>
-          </ul>         
-          <p>
-            {{ post.text }}
-          </p>          
-        </article>                
+          </ul>
+          <p class="post-text">
+            {{ post.text|linebreaks }}
+          </p>
+        </article>
       </div>
     </main>
    {%endblock%}

@@ -12,5 +12,3 @@ urlpatterns = [
     path('rules/', views.rules, name='rules'),
 
 ]
-
-
