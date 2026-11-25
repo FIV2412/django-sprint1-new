@@ -74,6 +74,7 @@ def post_detail(request, id):
         raise Http404(f'Пост с id={id} не найден')
     return render(request, 'blog/detail.html', {'post': post})
 
+
 def category_posts(request, category_slug):
     category_posts_list = [
         post for post in posts if post['category'] == category_slug
